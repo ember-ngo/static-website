@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client"]
+  },
+  "include": ["src/**/*.ts", "src/app/pages/**/*.page.ts", "src/server/middleware/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"],
+  "files": ["src/main.server.ts"]
+}

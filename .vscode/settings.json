@@ -1,0 +1,7 @@
+{
+  // Warn about broken links between Markdown posts and to /media files.
+  "markdown.validate.enabled": true,
+  "markdown.validate.fileLinks.enabled": "warning",
+  // Offer to update links when a post is renamed or moved.
+  "markdown.updateLinksOnFileMove.enabled": "prompt"
+}

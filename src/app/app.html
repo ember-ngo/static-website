@@ -1,0 +1,48 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav #drawer mode="over" position="end" class="nav" aria-label="Site menu">
+    <mat-nav-list>
+      @for (link of links; track link.url) {
+        <a
+          mat-list-item
+          [routerLink]="link.url"
+          routerLinkActive
+          #rla="routerLinkActive"
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+          [activated]="rla.isActive"
+        >
+          <mat-icon matListItemIcon>{{ link.icon }}</mat-icon>
+          <span matListItemTitle>{{ link.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+
+    <div class="theme">
+      <span class="theme-label" id="theme-label">Theme</span>
+      <mat-button-toggle-group
+        aria-labelledby="theme-label"
+        hideSingleSelectionIndicator
+        [value]="theme.mode()"
+        (change)="theme.mode.set($event.value)"
+      >
+        @for (t of themes; track t.value) {
+          <mat-button-toggle [value]="t.value">{{ t.label }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main class="page">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+<button
+  mat-mini-fab
+  class="menu-fab"
+  aria-label="Open menu"
+  (click)="drawer.toggle()"
+>
+  <mat-icon>menu</mat-icon>
+</button>
