@@ -5,6 +5,17 @@ served from Cloudflare's static asset CDN with no Worker code.
 
 ## Writing
 
+Posts live in their own repository,
+[ember-ngo/blog-posts](https://github.com/ember-ngo/blog-posts), checked out
+here as a git submodule at `content/`.
+
+- Clone with `git clone --recurse-submodules`, or run
+  `git submodule update --init` in an existing clone.
+- Write and commit posts inside `content/` (it is the blog-posts repo) and push
+  them there. Then commit the updated `content` pointer in this repo so builds
+  pick up the new posts.
+- Pull the latest posts with `git submodule update --remote content`.
+
 ```
 content/
   about.md            -> /about
