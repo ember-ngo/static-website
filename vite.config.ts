@@ -1,7 +1,7 @@
 /// <reference types="vitest" />
 
-import { readdirSync, statSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { defineConfig, normalizePath, type Plugin } from 'vite';
 import analog from '@analogjs/platform';
 import angular from '@analogjs/vite-plugin-angular';
@@ -71,6 +71,66 @@ function contentLinks(): Plugin {
   };
 }
 
+const mediaDir = join(contentDir, 'media');
+
+const mediaTypes: Record<string, string> = {
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
+  '.jpeg': 'image/jpeg',
+  '.jpg': 'image/jpeg',
+  '.mp4': 'video/mp4',
+  '.pdf': 'application/pdf',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.webm': 'video/webm',
+  '.webp': 'image/webp',
+};
+
+/** All files under content/media/, as paths relative to it. */
+function listMediaFiles(dir = mediaDir): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((entry) => {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) return listMediaFiles(full);
+    return [normalizePath(relative(mediaDir, full))];
+  });
+}
+
+/**
+ * Serves content/media/ (from the blog-posts repo) at /media/, the way public/
+ * files are served: from disk in dev, copied into the client build otherwise.
+ */
+function contentMedia(): Plugin {
+  return {
+    name: 'content-media',
+    configureServer(server) {
+      server.middlewares.use('/media', (req, res, next) => {
+        const path = decodeURIComponent((req.url ?? '/').split('?')[0]);
+        const file = resolve(mediaDir, '.' + path);
+        if (!file.startsWith(mediaDir + sep) || !existsSync(file) || !statSync(file).isFile()) {
+          return next();
+        }
+        res.setHeader(
+          'Content-Type',
+          mediaTypes[extname(file).toLowerCase()] ?? 'application/octet-stream',
+        );
+        createReadStream(file).pipe(res);
+      });
+    },
+    generateBundle() {
+      // Only the browser build; the SSR build's output is not served.
+      if (this.environment.config.build.ssr) return;
+      for (const rel of listMediaFiles()) {
+        this.emitFile({
+          type: 'asset',
+          fileName: `media/${rel}`,
+          source: readFileSync(join(mediaDir, rel)),
+        });
+      }
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   return {
@@ -100,6 +160,7 @@ export default defineConfig(({ mode }) => {
         prerender: { autoSubfolderIndex: false },
       }),
       contentLinks(),
+      contentMedia(),
       viteTsConfigPaths(),
     ],
     server: {

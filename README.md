@@ -21,8 +21,7 @@ content/
   about.md            -> /about
   b/<slug>.md         -> /b/<slug>         (official posts, latest 10 on /)
   u/<user>/<slug>.md  -> /u/<user>/<slug>  (latest 10 on /u/<user>)
-public/
-  media/              -> /media/<file>
+  media/<file>        -> /media/<file>     (images and other files posts use)
 ```
 
 Front matter:
@@ -38,7 +37,8 @@ summary: One-line description shown in lists.
 
 - Link to other posts with relative links to the real file, e.g.
   `[Welcome](../../b/welcome.md)`. The build rewrites them to `/b/welcome`.
-- Reference media with absolute paths: `![Photo](/media/photo.jpg)`.
+- Put images in `content/media/` and reference them with absolute paths:
+  `![Photo](/media/photo.jpg)`. Commit them together with the post.
 - A new user is just a new folder under `content/u/`. The sidenav links are in
   `src/app/app.ts`; the site name is in `src/app/shared/site.ts`.
 
@@ -84,6 +84,7 @@ How it fits Cloudflare's static model:
 
 - `vite.config.ts`: Analog config. `content/` is a content dir, every file in it
   is prerendered, `.md` links are rewritten, and output is flat `.html`.
+  `content/media/` is served at `/media/` in dev and copied into the build.
 - `src/app/shared/content.ts`: loads front matter (lists) and rendered posts.
   Posts are resolved before a page renders, so prerendered HTML and hydration match.
 - `src/app/pages/`: Analog file-based routes.
