@@ -29,8 +29,8 @@ export class App {
   private readonly sidenav = viewChild.required(MatSidenav);
 
   protected readonly links = [
-    { label: 'Home', url: '/', icon: 'home', exact: true },
-    { label: 'Ali', url: '/u/ali', icon: 'person', exact: false },
+    { label: 'Ember Blog', url: '/', icon: 'home', exact: true },
+    { label: 'Personal Blog', url: '/u/ali', icon: 'person', exact: false },
     { label: 'About', url: '/about', icon: 'info', exact: true },
   ];
 

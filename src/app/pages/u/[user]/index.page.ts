@@ -13,7 +13,7 @@ export const routeMeta: RouteMeta = {
 @Component({
   imports: [PostList],
   template: `
-    <h1>{{ name() }}</h1>
+    <h1>{{ name() }}'s Personal blog</h1>
     <app-post-list [posts]="posts()" />
   `,
 })
