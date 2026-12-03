@@ -1,7 +1,7 @@
 # Static Blog
 
 Markdown posts → prerendered static HTML (Angular + Analog + Angular Material),
-served from Cloudflare's static asset CDN with no Worker code.
+hosted on Cloudflare Pages at https://ember.ngo (static files only, no Worker).
 
 ## Writing
 
@@ -48,33 +48,42 @@ summary: One-line description shown in lists.
 | ----------------- | ------------------------------------------------------------------ |
 | `npm start`       | Dev server at http://localhost:4200                                |
 | `npm run build`   | Prerender everything into `dist/analog/public`                     |
-| `npm run preview` | Serve the build locally the way Cloudflare will (`wrangler dev`)   |
-| `npm run deploy`  | Build and deploy to Cloudflare (`wrangler deploy`)                 |
+| `npm run preview` | Serve the build locally the way Pages will (`wrangler pages dev`)  |
+| `npm run deploy`  | Build and deploy to Pages (`wrangler pages deploy`)                |
 
 ## Hosting on Cloudflare
 
 `dist/analog/public` is plain static files: one `.html` per route, hashed JS/CSS
 under `/assets`, your `/media`, a `404.html` and a `_headers` file.
 
-**Workers static assets (recommended).** `wrangler.jsonc` is already set up as an
-assets-only Worker. Requests for static assets are free and unlimited.
+`wrangler.jsonc` configures the Cloudflare Pages project `ember-ngo`
+(`pages_build_output_dir` points at the build output).
+
+One-time setup:
 
 ```sh
 npx wrangler login
-npm run deploy
+npx wrangler pages project create ember-ngo --production-branch main
 ```
 
-Or connect the Git repo in the Cloudflare dashboard (Workers → Create → Import a
-repository) with build command `npm run build` and deploy command
-`npx wrangler deploy`.
+Then attach the domain: dashboard → Workers & Pages → `ember-ngo` → Custom
+domains → Set up a custom domain → `ember.ngo`. The `ember.ngo` zone must be on
+this Cloudflare account (nameservers pointed at Cloudflare) to use the bare apex.
 
-**Pages** also works: build command `npm run build`, output directory
-`dist/analog/public`.
+Publish:
+
+```sh
+git submodule update --remote content   # latest posts
+npm run deploy                          # build + wrangler pages deploy
+```
+
+Deploying from a branch other than `main` creates a preview deployment, not
+production.
 
 How it fits Cloudflare's static model:
 
-- Routes are written as `b/welcome.html` (not `b/welcome/index.html`), so
-  `/b/welcome` is served directly with no trailing-slash redirect.
+- Routes are written as `b/welcome.html` (not `b/welcome/index.html`); Pages
+  serves it at `/b/welcome` and redirects `/b/welcome.html` there.
 - `404.html` is served with a 404 status for unknown paths.
 - `public/_headers` caches `/assets/*` for a year (file names are content-hashed)
   and `/media/*` for a day.
