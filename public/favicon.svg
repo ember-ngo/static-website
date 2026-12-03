@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">Ember</title>
+  <desc id="desc">Three interlocking heart segments representing science, technology and art, surrounding a small flame.</desc>
+  <!-- White seams and central flame; transparent exterior. -->
+  <path fill="#FFF" d="M161 75 C139 49 120 41 98 42 C55 41 22 80 22 126 C22 167 51 195 78 222 L150 289 Q152 291 155 288 L243 209 C272 183 294 155 294 121 C294 78 261 42 222 42 C196 42 177 56 161 75 Z"/>
+  <!-- Science -->
+  <path fill="#BA0025" d="M153 69 C133 48 119 42 98 42 C55 41 22 80 22 126 C22 153 34 177 55 198 C60 178 84 162 106 161 C114 161 121 163 125 166 C125 150 137 139 148 129 C169 110 169 94 153 69 Z"/>
+  <!-- Technology, including the orange surround of the white central flame. -->
+  <path fill="#F64C00" d="M161 75 C177 56 196 42 222 42 C261 42 294 78 294 121 C294 146 283 166 269 179 C240 197 212 205 192 203 C178 202 168 198 160 192 C175 189 187 176 186 163 C185 151 176 144 172 139 C166 132 171 124 173 116 C179 100 172 86 161 75 Z M164 129 C153 141 135 155 135 167 C135 174 139 179 145 183 C139 169 155 162 157 148 C168 161 174 174 164 185 C172 181 178 173 177 165 C177 155 167 147 164 140 Q161 135 164 129 Z"/>
+  <!-- Art -->
+  <path fill="#FFAD00" d="M61 203 C64 185 87 170 105 170 C130 168 141 195 169 207 C194 219 230 213 269 188 C242 219 197 255 155 288 Q152 291 150 289 C115 257 83 228 61 203 Z"/>
+</svg>
